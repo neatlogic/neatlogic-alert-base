@@ -59,6 +59,19 @@ public class OriginalAlertVo extends BasePageVo {
     @JSONField(serialize = false)
     private String alertDataStr;
 
+    @JSONField(serialize = false, deserialize = false)
+    private String selfCheckId;
+
+    /** 读取内部关联标识，不输出到业务消息。 */
+    public String getSelfCheckId() {
+        return selfCheckId;
+    }
+
+    /** 仅由接收消息的告警订阅设置。 */
+    public void setSelfCheckId(String selfCheckId) {
+        this.selfCheckId = selfCheckId;
+    }
+
     public String getSource() {
         return source;
     }
